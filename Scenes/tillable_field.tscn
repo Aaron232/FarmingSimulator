@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://is652im3kqpe"]
+
+[ext_resource type="Script" uid="uid://cdtowykr5e16v" path="res://Scripts/tillable_field.gd" id="1_c7afa"]
+[ext_resource type="Texture2D" uid="uid://bmld05s7r7qfw" path="res://Assets/field.png" id="2_355ml"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h4dsn"]
+size = Vector2(32, 32)
+
+[node name="Tillable Field" type="Node2D" unique_id=1364075049]
+script = ExtResource("1_c7afa")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=988764444]
+texture = ExtResource("2_355ml")
+hframes = 12
+vframes = 7
+frame = 26
+
+[node name="Hitbox" type="Area2D" parent="Sprite2D" unique_id=2050866848]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Hitbox" unique_id=1508845101]
+shape = SubResource("RectangleShape2D_h4dsn")

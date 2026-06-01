@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cqajxvh3b8bk3"]
+
+[ext_resource type="Script" uid="uid://trpsyd8doklb" path="res://Scripts/damagebox.gd" id="1_f7cmv"]
+
+[sub_resource type="Gradient" id="Gradient_vi8y8"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_f7cmv"]
+gradient = SubResource("Gradient_vi8y8")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vi8y8"]
+size = Vector2(27.068304, 9.328796)
+
+[node name="StaticBody2D" type="Area2D" unique_id=1411692822 groups=["Damage"]]
+position = Vector2(0.16815186, -0.5)
+script = ExtResource("1_f7cmv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1883431099]
+position = Vector2(121.75586, -5.3221174e-06)
+rotation = -1.5707964
+scale = Vector2(8.921875, 244.51172)
+texture = SubResource("GradientTexture1D_f7cmv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1563140471]
+position = Vector2(131.83185, -2.5)
+scale = Vector2(8.921875, 244.51172)
+shape = SubResource("RectangleShape2D_vi8y8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
