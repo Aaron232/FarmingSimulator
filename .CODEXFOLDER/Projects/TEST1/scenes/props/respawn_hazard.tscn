@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://.CODEXFOLDER/Projects/TEST1/scripts/props/respawn_hazard.gd" id="1_hazard"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hazard"]
+size = Vector2(250, 22)
+
+[node name="RespawnHazard" type="Area2D"]
+script = ExtResource("1_hazard")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hazard")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.80, 0.16, 0.18, 0.75)
+polygon = PackedVector2Array(-125, -11, 125, -11, 125, 11, -125, 11)

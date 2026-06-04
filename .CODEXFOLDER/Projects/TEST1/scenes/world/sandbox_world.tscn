@@ -1,0 +1,306 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://.CODEXFOLDER/Projects/TEST1/scripts/world/sandbox_world.gd" id="1_world"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/player/sandbox_player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/props/platform_large.tscn" id="3_large"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/props/platform_medium.tscn" id="4_medium"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/props/platform_small.tscn" id="5_small"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/props/platform_tiny.tscn" id="6_tiny"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/props/platform_step.tscn" id="7_step"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/props/ramp_up.tscn" id="8_ramp_up"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/props/ramp_down.tscn" id="9_ramp_down"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/props/moving_platform.tscn" id="10_moving"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/props/respawn_hazard.tscn" id="11_hazard"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/props/jump_marker.tscn" id="12_marker"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/props/backstop.tscn" id="13_backstop"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/enemies/enemy_patroller.tscn" id="14_patroller"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/enemies/enemy_hopper.tscn" id="15_hopper"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/enemies/enemy_turret.tscn" id="16_turret"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/enemies/enemy_flyer.tscn" id="17_flyer"]
+[ext_resource type="PackedScene" path="res://.CODEXFOLDER/Projects/TEST1/scenes/props/goal.tscn" id="18_goal"]
+
+[node name="SandboxWorld" type="Node2D"]
+script = ExtResource("1_world")
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="Grid" type="Node2D" parent="Background"]
+
+[node name="VerticalLineA" type="Line2D" parent="Background/Grid"]
+points = PackedVector2Array(-960, -260, -960, 420)
+width = 1.0
+default_color = Color(0.12, 0.15, 0.18, 0.55)
+
+[node name="VerticalLineB" type="Line2D" parent="Background/Grid"]
+points = PackedVector2Array(-480, -260, -480, 420)
+width = 1.0
+default_color = Color(0.12, 0.15, 0.18, 0.55)
+
+[node name="VerticalLineC" type="Line2D" parent="Background/Grid"]
+points = PackedVector2Array(0, -260, 0, 420)
+width = 1.0
+default_color = Color(0.12, 0.15, 0.18, 0.55)
+
+[node name="VerticalLineD" type="Line2D" parent="Background/Grid"]
+points = PackedVector2Array(480, -260, 480, 420)
+width = 1.0
+default_color = Color(0.12, 0.15, 0.18, 0.55)
+
+[node name="VerticalLineE" type="Line2D" parent="Background/Grid"]
+points = PackedVector2Array(960, -260, 960, 420)
+width = 1.0
+default_color = Color(0.12, 0.15, 0.18, 0.55)
+
+[node name="VerticalLineF" type="Line2D" parent="Background/Grid"]
+points = PackedVector2Array(1440, -260, 1440, 420)
+width = 1.0
+default_color = Color(0.12, 0.15, 0.18, 0.55)
+
+[node name="VerticalLineG" type="Line2D" parent="Background/Grid"]
+points = PackedVector2Array(1920, -260, 1920, 420)
+width = 1.0
+default_color = Color(0.12, 0.15, 0.18, 0.55)
+
+[node name="HorizontalLineA" type="Line2D" parent="Background/Grid"]
+points = PackedVector2Array(-1040, -160, 2260, -160)
+width = 1.0
+default_color = Color(0.12, 0.15, 0.18, 0.55)
+
+[node name="HorizontalLineB" type="Line2D" parent="Background/Grid"]
+points = PackedVector2Array(-1040, 0, 2260, 0)
+width = 1.0
+default_color = Color(0.12, 0.15, 0.18, 0.55)
+
+[node name="HorizontalLineC" type="Line2D" parent="Background/Grid"]
+points = PackedVector2Array(-1040, 160, 2260, 160)
+width = 1.0
+default_color = Color(0.12, 0.15, 0.18, 0.55)
+
+[node name="HorizontalLineD" type="Line2D" parent="Background/Grid"]
+points = PackedVector2Array(-1040, 320, 2260, 320)
+width = 1.0
+default_color = Color(0.12, 0.15, 0.18, 0.55)
+
+[node name="Title" type="Label" parent="Background"]
+position = Vector2(-930, -210)
+text = "CODEX MOVEMENT SANDBOX"
+theme_override_colors/font_color = Color(0.88, 0.92, 0.96, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="Controls" type="Label" parent="Background"]
+position = Vector2(-930, -178)
+text = "A/D move   Space jump   Shift sprint   Mouse aim/shoot   R reset"
+theme_override_colors/font_color = Color(0.62, 0.70, 0.78, 1)
+theme_override_font_sizes/font_size = 12
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="SpawnPoint" type="Marker2D" parent="Markers"]
+position = Vector2(-860, 210)
+
+[node name="Actors" type="Node2D" parent="."]
+
+[node name="SandboxPlayer" parent="Actors" instance=ExtResource("2_player")]
+
+[node name="Projectiles" type="Node2D" parent="."]
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="RunwayPatroller" parent="Enemies" instance=ExtResource("14_patroller")]
+position = Vector2(-500, 238)
+
+[node name="ShortHopPatroller" parent="Enemies" instance=ExtResource("14_patroller")]
+position = Vector2(-250, 216)
+patrol_distance = 34.0
+move_speed = 28.0
+
+[node name="CoyoteHopper" parent="Enemies" instance=ExtResource("15_hopper")]
+position = Vector2(130, 238)
+patrol_distance = 54.0
+
+[node name="RampTurret" parent="Enemies" instance=ExtResource("16_turret")]
+position = Vector2(900, 178)
+
+[node name="StairPatroller" parent="Enemies" instance=ExtResource("14_patroller")]
+position = Vector2(1376, 160)
+patrol_distance = 18.0
+move_speed = 18.0
+
+[node name="EndTurret" parent="Enemies" instance=ExtResource("16_turret")]
+position = Vector2(2070, 140)
+
+[node name="BufferFlyer" parent="Enemies" instance=ExtResource("17_flyer")]
+position = Vector2(430, 56)
+
+[node name="PrecisionFlyer" parent="Enemies" instance=ExtResource("17_flyer")]
+position = Vector2(1620, 6)
+aggro_range = 300.0
+move_speed = 110.0
+
+[node name="Course" type="Node2D" parent="."]
+
+[node name="RunwaySection" type="Node2D" parent="Course"]
+
+[node name="Backstop" parent="Course/RunwaySection" instance=ExtResource("13_backstop")]
+position = Vector2(-990, 140)
+
+[node name="Runway" parent="Course/RunwaySection" instance=ExtResource("3_large")]
+position = Vector2(-670, 260)
+
+[node name="JumpMarkers" parent="Course/RunwaySection" instance=ExtResource("12_marker")]
+position = Vector2(-360, 240)
+
+[node name="ShortHopTarget" parent="Course/RunwaySection" instance=ExtResource("5_small")]
+position = Vector2(-250, 238)
+
+[node name="CoyoteSection" type="Node2D" parent="Course"]
+
+[node name="CoyoteLaunch" parent="Course/CoyoteSection" instance=ExtResource("4_medium")]
+position = Vector2(-52, 260)
+
+[node name="CoyoteCatch" parent="Course/CoyoteSection" instance=ExtResource("4_medium")]
+position = Vector2(130, 260)
+
+[node name="CoyoteLabel" type="Label" parent="Course/CoyoteSection"]
+position = Vector2(-48, 206)
+text = "coyote gap"
+theme_override_colors/font_color = Color(0.70, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="BufferSection" type="Node2D" parent="Course"]
+
+[node name="BufferDrop" parent="Course/BufferSection" instance=ExtResource("5_small")]
+position = Vector2(318, 210)
+scale = Vector2(1.15, 1)
+
+[node name="BufferLanding" parent="Course/BufferSection" instance=ExtResource("4_medium")]
+position = Vector2(468, 286)
+scale = Vector2(1.35, 0.8)
+
+[node name="BufferLabel" type="Label" parent="Course/BufferSection"]
+position = Vector2(356, 330)
+text = "buffer landing"
+theme_override_colors/font_color = Color(0.70, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="RampSection" type="Node2D" parent="Course"]
+
+[node name="RampUp" parent="Course/RampSection" instance=ExtResource("8_ramp_up")]
+position = Vector2(730, 230)
+
+[node name="RampDown" parent="Course/RampSection" instance=ExtResource("9_ramp_down")]
+position = Vector2(965, 230)
+
+[node name="StairSection" type="Node2D" parent="Course"]
+
+[node name="StairLabel" type="Label" parent="Course/StairSection"]
+position = Vector2(1150, 116)
+text = "stairs"
+theme_override_colors/font_color = Color(0.70, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="Step0" parent="Course/StairSection" instance=ExtResource("7_step")]
+position = Vector2(1160, 270)
+
+[node name="Step1" parent="Course/StairSection" instance=ExtResource("7_step")]
+position = Vector2(1214, 248)
+
+[node name="Step2" parent="Course/StairSection" instance=ExtResource("7_step")]
+position = Vector2(1268, 226)
+
+[node name="Step3" parent="Course/StairSection" instance=ExtResource("7_step")]
+position = Vector2(1322, 204)
+
+[node name="Step4" parent="Course/StairSection" instance=ExtResource("7_step")]
+position = Vector2(1376, 182)
+
+[node name="PrecisionSection" type="Node2D" parent="Course"]
+
+[node name="TinyLedgeA" parent="Course/PrecisionSection" instance=ExtResource("6_tiny")]
+position = Vector2(1480, 192)
+
+[node name="TinyLedgeB" parent="Course/PrecisionSection" instance=ExtResource("6_tiny")]
+position = Vector2(1590, 144)
+
+[node name="TinyLedgeC" parent="Course/PrecisionSection" instance=ExtResource("6_tiny")]
+position = Vector2(1700, 98)
+
+[node name="MovingPlatformSection" type="Node2D" parent="Course"]
+
+[node name="MovingPlatformLabel" type="Label" parent="Course/MovingPlatformSection"]
+position = Vector2(1810, 102)
+text = "moving platform"
+theme_override_colors/font_color = Color(0.70, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="MovingPlatform" parent="Course/MovingPlatformSection" instance=ExtResource("10_moving")]
+position = Vector2(1870, 220)
+
+[node name="EndPad" parent="Course/MovingPlatformSection" instance=ExtResource("4_medium")]
+position = Vector2(2070, 170)
+scale = Vector2(1.28, 0.75)
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="CoyotePit" parent="Hazards" instance=ExtResource("11_hazard")]
+position = Vector2(-62, 305)
+
+[node name="BufferPit" parent="Hazards" instance=ExtResource("11_hazard")]
+position = Vector2(278, 333)
+scale = Vector2(0.72, 1)
+
+[node name="PrecisionPit" parent="Hazards" instance=ExtResource("11_hazard")]
+position = Vector2(1400, 310)
+scale = Vector2(2.08, 1)
+
+[node name="Goal" parent="." instance=ExtResource("18_goal")]
+position = Vector2(2190, 138)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="StatsPanel" type="Panel" parent="HUD"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 230.0
+offset_bottom = 98.0
+
+[node name="LifeLabel" type="Label" parent="HUD/StatsPanel"]
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 200.0
+offset_bottom = 28.0
+text = "Life: 5/5"
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+
+[node name="AmmoLabel" type="Label" parent="HUD/StatsPanel"]
+offset_left = 10.0
+offset_top = 32.0
+offset_right = 200.0
+offset_bottom = 52.0
+text = "Bullets: 40/40"
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+
+[node name="TimerLabel" type="Label" parent="HUD/StatsPanel"]
+offset_left = 10.0
+offset_top = 56.0
+offset_right = 200.0
+offset_bottom = 76.0
+text = "Time: 00:00.00"
+theme_override_colors/font_color = Color(0.94, 0.98, 1, 0.95)
+
+[node name="CompletionPanel" type="Panel" parent="HUD"]
+visible = false
+offset_left = 260.0
+offset_top = 80.0
+offset_right = 620.0
+offset_bottom = 190.0
+
+[node name="CompletionLabel" type="Label" parent="HUD/CompletionPanel"]
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 340.0
+offset_bottom = 90.0
+text = "Complete in 00:00.00
+Press R to reload the stage"
+theme_override_colors/font_color = Color(0.88, 1, 0.78, 1)
+theme_override_font_sizes/font_size = 18

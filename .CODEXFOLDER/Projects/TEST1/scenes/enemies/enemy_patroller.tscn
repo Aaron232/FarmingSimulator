@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://.CODEXFOLDER/Projects/TEST1/scripts/enemies/enemy_patroller.gd" id="1_patroller"]
+[ext_resource type="Texture2D" path="res://.CODEXFOLDER/Projects/TEST1/assets/kenney/new-platformer-pack/Sprites/Enemies/Default/slime_normal_rest.png" id="2_slime"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_patroller"]
+size = Vector2(28, 24)
+
+[node name="EnemyPatroller" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_patroller")
+max_health = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_patroller")
+
+[node name="VisualRoot" type="Node2D" parent="."]
+
+[node name="Body" type="Sprite2D" parent="VisualRoot"]
+position = Vector2(0, -16)
+scale = Vector2(0.62, 0.62)
+texture = ExtResource("2_slime")

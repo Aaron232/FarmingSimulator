@@ -263,4 +263,3 @@ tile_set = SubResource("TileSet_gfeq7")
 
 [node name="Ch_Player" parent="GameWorld" unique_id=1353658976 instance=ExtResource("1_n1dji")]
 position = Vector2(29, 29)
-scale = Vector2(0.24000001, 0.24000001)

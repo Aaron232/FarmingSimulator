@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://.CODEXFOLDER/Projects/TEST1/scripts/enemies/enemy_turret.gd" id="1_turret"]
+[ext_resource type="Texture2D" path="res://.CODEXFOLDER/Projects/TEST1/assets/kenney/new-platformer-pack/Sprites/Enemies/Default/block_idle.png" id="2_block"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_turret"]
+size = Vector2(34, 34)
+
+[node name="EnemyTurret" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_turret")
+max_health = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -17)
+shape = SubResource("RectangleShape2D_turret")
+
+[node name="VisualRoot" type="Node2D" parent="."]
+
+[node name="Body" type="Sprite2D" parent="VisualRoot"]
+position = Vector2(0, -17)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("2_block")
+
+[node name="Eye" type="Node2D" parent="VisualRoot"]
+position = Vector2(0, -21)

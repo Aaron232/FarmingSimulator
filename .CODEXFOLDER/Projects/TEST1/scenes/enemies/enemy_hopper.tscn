@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://.CODEXFOLDER/Projects/TEST1/scripts/enemies/enemy_hopper.gd" id="1_hopper"]
+[ext_resource type="Texture2D" path="res://.CODEXFOLDER/Projects/TEST1/assets/kenney/new-platformer-pack/Sprites/Enemies/Default/frog_idle.png" id="2_frog"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hopper"]
+radius = 14.0
+
+[node name="EnemyHopper" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_hopper")
+max_health = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -14)
+shape = SubResource("CircleShape2D_hopper")
+
+[node name="VisualRoot" type="Node2D" parent="."]
+
+[node name="Body" type="Sprite2D" parent="VisualRoot"]
+position = Vector2(0, -17)
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("2_frog")

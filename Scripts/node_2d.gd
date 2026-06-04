@@ -12,7 +12,7 @@ var playername: String = "Arsch"
 var health: int = 8
 var max_health: int = 50
 
-
+var inventory: Array = []
 
 func hit(damage: int = 1):
 	health -= damage
@@ -36,11 +36,11 @@ func _ready() -> void:
 	progress_bar.value = health 
 
 func _physics_process(delta: float) -> void:
-	var target = $RayCast2D.get_collider()
-	print(target)
+	
 	movement()
 	move_and_slide()
 	facedirection()
+	interact()
 	#print(health)
 
 func movement():
@@ -61,13 +61,49 @@ func movement():
 
 func facedirection():
 	if Input.is_action_just_pressed("Right"):
-		self.rotation_degrees = -90
-		
+		$RayCast2D.rotation_degrees = -90
+		$Sprite2D.play("face_left")
+		$Sprite2D.flip_h = true
+		$Sprite2D.flip_v = false
 	if Input.is_action_just_pressed("Left"):
-		self.rotation_degrees = 90
-		
+		$RayCast2D.rotation_degrees = 90
+		$Sprite2D.play("face_left")
+		$Sprite2D.flip_v = false
+		$Sprite2D.flip_h = false
 	if Input.is_action_just_pressed("Up"):
-		self.rotation_degrees = -180
-		
+		$RayCast2D.rotation_degrees = -180
+		$Sprite2D.play("face_down")
+		$Sprite2D.flip_v = true
+		$Sprite2D.flip_h = false
 	if Input.is_action_just_pressed("Down"):
-		self.rotation_degrees = 0
+		$RayCast2D.rotation_degrees = 0
+		$Sprite2D.play("face_down")
+		$Sprite2D.flip_v = false
+		$Sprite2D.flip_h = false
+func interact():
+	var target = $RayCast2D.get_collider()
+	if target is TillableField: 
+		if Input.is_action_just_pressed("Untilled"):
+			target.set_state(TillableField.FieldState.UNTILLED)
+		elif Input.is_action_just_pressed("Tilled"):
+			target.set_state(TillableField.FieldState.TILLED)
+		elif Input.is_action_just_pressed("Watered"):
+			target.set_state(TillableField.FieldState.WATERED)
+		elif Input.is_action_just_pressed("Planted"):
+			target.set_state(TillableField.FieldState.PLANTED)
+		if "react" in target and Input.is_action_just_pressed("Interact"):
+			target.react()
+			
+		if Input.is_action_just_pressed("Debug"):
+			print(inventory)
+			pass
+			#if !target: return
+			#target.spawn()
+			#print(target)
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body is RigidBody2D:
+		inventory.append(body)
+		body.queue_free()
+		print(body)
+	pass # Replace with function body.

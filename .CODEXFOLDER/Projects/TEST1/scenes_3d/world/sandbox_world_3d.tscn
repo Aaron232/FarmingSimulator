@@ -1,0 +1,298 @@
+[gd_scene load_steps=13 format=3]
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 1
+background_color = Color(0.045, 0.052, 0.064, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.58, 0.66, 0.78, 1)
+ambient_light_energy = 0.55
+glow_enabled = true
+glow_intensity = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_unit"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_unit"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Material_start"]
+albedo_color = Color(0.24, 0.28, 0.33, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="Material_land"]
+albedo_color = Color(0.28, 0.42, 0.36, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="Material_gap"]
+albedo_color = Color(0.32, 0.38, 0.46, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="Material_combat"]
+albedo_color = Color(0.28, 0.28, 0.34, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="Material_deck"]
+albedo_color = Color(0.34, 0.3, 0.38, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="Material_goal_deck"]
+albedo_color = Color(0.24, 0.37, 0.31, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="Material_marker"]
+albedo_color = Color(0.55, 0.82, 1, 1)
+emission_enabled = true
+emission = Color(0.22, 0.58, 1, 1)
+emission_energy_multiplier = 0.35
+roughness = 0.65
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_goal"]
+top_radius = 1.25
+bottom_radius = 1.25
+height = 3.0
+
+[sub_resource type="StandardMaterial3D" id="Material_goal"]
+albedo_color = Color(0.28, 1, 0.52, 0.45)
+transparency = 1
+emission_enabled = true
+emission = Color(0.12, 1, 0.35, 1)
+emission_energy_multiplier = 0.8
+
+[node name="SandboxWorld3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_world")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.872665, -0.785398, -0.436332)
+light_energy = 2.2
+shadow_enabled = true
+
+[node name="FillLight" type="OmniLight3D" parent="."]
+position = Vector3(20, 8, 8)
+light_color = Color(0.45, 0.63, 1, 1)
+light_energy = 1.6
+omni_range = 45.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(28, 16, 28)
+rotation = Vector3(-0.785398, 0.785398, 0)
+current = true
+fov = 62.0
+
+[node name="Platforms" type="Node3D" parent="."]
+
+[node name="Runway" type="StaticBody3D" parent="Platforms"]
+position = Vector3(0, -0.25, 0)
+scale = Vector3(18, 0.5, 7)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/Runway"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/Runway"]
+material_override = SubResource("Material_start")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="JumpHeightMarker" type="StaticBody3D" parent="Platforms"]
+position = Vector3(7.5, 2.25, -3.2)
+scale = Vector3(0.2, 4.5, 0.2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/JumpHeightMarker"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/JumpHeightMarker"]
+material_override = SubResource("Material_marker")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="ShortHopTarget" type="StaticBody3D" parent="Platforms"]
+position = Vector3(15, 1, 0)
+scale = Vector3(5, 0.5, 5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/ShortHopTarget"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/ShortHopTarget"]
+material_override = SubResource("Material_land")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="CoyoteGapLanding" type="StaticBody3D" parent="Platforms"]
+position = Vector3(24, 0.55, 0)
+scale = Vector3(5.2, 0.5, 5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/CoyoteGapLanding"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/CoyoteGapLanding"]
+material_override = SubResource("Material_gap")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="BufferLanding" type="StaticBody3D" parent="Platforms"]
+position = Vector3(31, -0.25, 0)
+scale = Vector3(5.2, 0.5, 5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/BufferLanding"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/BufferLanding"]
+material_override = SubResource("Material_gap")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="RampUp" type="StaticBody3D" parent="Platforms"]
+position = Vector3(35.3, 0.15, 0)
+rotation = Vector3(0, 0, 0.218166)
+scale = Vector3(6, 0.45, 6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/RampUp"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/RampUp"]
+material_override = SubResource("Material_gap")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="RaisedCombatFloor" type="StaticBody3D" parent="Platforms"]
+position = Vector3(41, 0.65, 0)
+scale = Vector3(12, 0.5, 8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/RaisedCombatFloor"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/RaisedCombatFloor"]
+material_override = SubResource("Material_combat")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="UpperDeck" type="StaticBody3D" parent="Platforms"]
+position = Vector3(50, 2.35, -1.6)
+scale = Vector3(7, 0.45, 4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/UpperDeck"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/UpperDeck"]
+material_override = SubResource("Material_deck")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="RampDown" type="StaticBody3D" parent="Platforms"]
+position = Vector3(55.5, 1.65, 0)
+rotation = Vector3(0, 0, -0.226893)
+scale = Vector3(7, 0.45, 5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/RampDown"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/RampDown"]
+material_override = SubResource("Material_gap")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="Step0" type="StaticBody3D" parent="Platforms"]
+position = Vector3(58, 0.1, 2.6)
+scale = Vector3(1.25, 0.5, 2.1)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/Step0"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/Step0"]
+material_override = SubResource("Material_gap")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="Step1" type="StaticBody3D" parent="Platforms"]
+position = Vector3(59.55, 0.44, 2.6)
+scale = Vector3(1.25, 0.5, 2.1)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/Step1"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/Step1"]
+material_override = SubResource("Material_gap")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="Step2" type="StaticBody3D" parent="Platforms"]
+position = Vector3(61.1, 0.78, 2.6)
+scale = Vector3(1.25, 0.5, 2.1)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/Step2"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/Step2"]
+material_override = SubResource("Material_gap")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="Step3" type="StaticBody3D" parent="Platforms"]
+position = Vector3(62.65, 1.12, 2.6)
+scale = Vector3(1.25, 0.5, 2.1)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/Step3"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/Step3"]
+material_override = SubResource("Material_gap")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="Step4" type="StaticBody3D" parent="Platforms"]
+position = Vector3(64.2, 1.46, 2.6)
+scale = Vector3(1.25, 0.5, 2.1)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/Step4"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/Step4"]
+material_override = SubResource("Material_gap")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="GoalDeck" type="StaticBody3D" parent="Platforms"]
+position = Vector3(67, 1.2, 0)
+scale = Vector3(8, 0.5, 7)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/GoalDeck"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/GoalDeck"]
+material_override = SubResource("Material_goal_deck")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="StartBackstop" type="StaticBody3D" parent="Platforms"]
+position = Vector3(-9.2, 1.5, 0)
+scale = Vector3(0.4, 3, 7)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/StartBackstop"]
+shape = SubResource("BoxShape3D_unit")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Platforms/StartBackstop"]
+material_override = SubResource("Material_start")
+mesh = SubResource("BoxMesh_unit")
+
+[node name="GoalMarker" type="MeshInstance3D" parent="."]
+position = Vector3(69, 2.7, 0)
+material_override = SubResource("Material_goal")
+mesh = SubResource("CylinderMesh_goal")

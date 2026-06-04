@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(44, 18)
+
+[node name="PlatformStep" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.25, 0.36, 0.42, 1)
+polygon = PackedVector2Array(-22, -9, 22, -9, 22, 9, -22, 9)
+
+[node name="TopHighlight" type="Line2D" parent="."]
+points = PackedVector2Array(-22, -9, 22, -9)
+width = 2.0
+default_color = Color(0.62, 0.78, 0.88, 0.35)

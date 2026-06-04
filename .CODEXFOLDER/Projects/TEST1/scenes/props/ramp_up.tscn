@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[node name="RampUp" type="StaticBody2D"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-120, 50, 120, 50, 120, -50)
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.28, 0.33, 0.36, 1)
+polygon = PackedVector2Array(-120, 50, 120, 50, 120, -50)
+
+[node name="TopHighlight" type="Line2D" parent="."]
+points = PackedVector2Array(-120, 50, 120, -50)
+width = 2.0
+default_color = Color(0.62, 0.78, 0.88, 0.35)

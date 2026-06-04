@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[node name="JumpMarker" type="Node2D"]
+
+[node name="BaseLine" type="Line2D" parent="."]
+points = PackedVector2Array(-42, 0, 88, 0)
+width = 2.0
+default_color = Color(0.62, 0.7, 0.76, 0.5)
+
+[node name="ApexLine" type="Line2D" parent="."]
+points = PackedVector2Array(-42, -84, 88, -84)
+width = 2.0
+default_color = Color(0.2, 0.82, 0.42, 0.75)
+
+[node name="HeightLine" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, -84)
+width = 3.0
+default_color = Color(0.2, 0.82, 0.42, 0.5)
+
+[node name="Label" type="Label" parent="."]
+position = Vector2(-38, -116)
+text = "true jump height: 84 px"
+theme_override_colors/font_color = Color(0.70, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 11

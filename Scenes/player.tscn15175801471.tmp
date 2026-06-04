@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dul0st3rtkh88"]
+
+[ext_resource type="Script" uid="uid://cvfm4snx6fr61" path="res://Scripts/node_2d.gd" id="1_0e48y"]
+[ext_resource type="Texture2D" uid="uid://bph3y2mwnqukp" path="res://Assets/icon.svg" id="1_wtcfe"]
+[ext_resource type="PackedScene" uid="uid://cs0xd3dvntb4y" path="res://Scenes/crop_item.tscn" id="2_6t5aa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
+size = Vector2(126, 126)
+
+[node name="Ch_Player" type="CharacterBody2D" unique_id=1353658976]
+script = ExtResource("1_0e48y")
+ding = ExtResource("2_6t5aa")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=80616365]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1141133673]
+texture = ExtResource("1_wtcfe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=654986017]
+shape = SubResource("RectangleShape2D_0e48y")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=2103735830]
+offset_left = -194.0
+offset_top = -252.0
+offset_right = 234.0
+offset_bottom = -203.0
+max_value = 50.0
+value = 5.0
+show_percentage = false
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=81564876]
+zoom = Vector2(3, 3)
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=707337232]
+scale = Vector2(5.980324, 1.284514)
+target_position = Vector2(0, 107.433624)
+collide_with_areas = true

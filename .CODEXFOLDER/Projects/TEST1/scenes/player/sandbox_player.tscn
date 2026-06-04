@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://.CODEXFOLDER/Projects/TEST1/scripts/player/sandbox_player_controller.gd" id="1_player"]
+[ext_resource type="Texture2D" path="res://.CODEXFOLDER/Projects/TEST1/assets/kenney/new-platformer-pack/Sprites/Characters/Default/character_green_idle.png" id="2_idle"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_player"]
+radius = 7.0
+height = 30.0
+
+[node name="SandboxPlayer" type="CharacterBody2D"]
+collision_mask = 5
+script = ExtResource("1_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -15)
+shape = SubResource("CapsuleShape2D_player")
+
+[node name="VisualRoot" type="Node2D" parent="."]
+
+[node name="Body" type="Sprite2D" parent="VisualRoot"]
+position = Vector2(0, -21)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("2_idle")
+
+[node name="WeaponRoot" type="Node2D" parent="."]
+position = Vector2(0, -22)
+
+[node name="AimLine" type="Line2D" parent="WeaponRoot"]
+points = PackedVector2Array(0, 0, 30, 0)
+width = 2.0
+default_color = Color(0.72, 0.9, 1, 0.55)
+
+[node name="Muzzle" type="Marker2D" parent="WeaponRoot"]
+position = Vector2(30, 0)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.25, 1.25)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+limit_left = -1040
+limit_top = -260
+limit_right = 2260
+limit_bottom = 420

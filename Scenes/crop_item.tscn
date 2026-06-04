@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cs0xd3dvntb4y"]
+
+[ext_resource type="Script" uid="uid://g6ostxgj2sq3" path="res://Scripts/cropItem.gd" id="1_b0f17"]
+[ext_resource type="Texture2D" uid="uid://c5c45kxyvqthh" path="res://Assets/crop.png" id="2_04wwe"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_b0f17"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bovbi"]
+radius = 7.071068
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=1060224344]
+collision_layer = 2
+collision_mask = 2
+physics_material_override = SubResource("PhysicsMaterial_b0f17")
+gravity_scale = 0.0
+script = ExtResource("1_b0f17")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2121198532]
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_04wwe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=750690696]
+shape = SubResource("CircleShape2D_bovbi")
